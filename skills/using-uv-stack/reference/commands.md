@@ -1,6 +1,6 @@
 # stack command reference
 
-Verified against uv-stack 0.8.0 (`stack --version` reports the installed
+Verified against uv-stack 0.9.0 (`stack --version` reports the installed
 version). `stack --help` and `<subcommand> --help` are authoritative when
 versions differ.
 
@@ -12,7 +12,7 @@ versions differ.
 - Config root layout (directory tree, source vs generated files)
 - Shared environments (upgrade and sync semantics, changing Python, conda-layer caveat, dry-run)
 - Projects (tracking, interpreter resolution, refresh and sync project, pending state)
-- Editing config files (`stack edit`, editor precedence)
+- Editing config files (`stack edit`, editor precedence, `stack ui`)
 - Comparing environments (`stack diff` sources, layers, verdicts)
 - Portable config roots (what travels, bring-up, `.gitignore`, variables)
 - Moving environments between machines (export, import, `sync remote`, `remotes.yaml`)
@@ -73,6 +73,7 @@ bundle is what needs editing.
 | Command | Purpose | Key options |
 | --- | --- | --- |
 | `stack edit env\|profile\|bundle\|project\|remotes [NAME]` | Open a config file in an editor, validate it when the editor exits, re-offer on error. `env` NAME defaults to `main`; `project` takes no NAME and edits `./pyproject.toml`; `remotes` takes no NAME and edits `<root>/remotes.yaml`. Never creates anything | `--file stack\|python\|micromamba\|channels\|local` (env only; default `stack`; a missing optional file is opened anyway), `--editor CMD` |
+| `stack ui` | Full-screen terminal editor: create, edit and delete profiles and bundles; create an env's `stack.txt`/`python.txt` or edit an existing one's. Interactive only (see Editing config files) | none |
 
 ### Environments
 
@@ -280,6 +281,21 @@ command that renders.
   `#` must come from an environment variable.
 - Symlinked config files work (the success line names the real target); a
   dangling link is refused.
+- `stack ui` is a Textual app for a person at a terminal. Run from a tool
+  call or any process without a terminal, it draws to the void and hangs
+  until killed, so hand the user the command instead. Tabs Profiles,
+  Bundles, Envs; `n` new, `d` delete (profiles and bundles; envs only via
+  `stack delete env`), `ctrl+s` save, `e` open the file in the editor chosen
+  as for `stack edit`, `r` reload, `escape` revert, `q` quit.
+- A UI save is refused if the file changed on disk since it was loaded. A
+  form save rewrites the file and drops comments, so it asks first when the
+  file has any; `e` keeps them. Saving an env does not rebuild it: a token
+  change needs `stack upgrade NAME`, a `python.txt` change
+  `stack create env NAME --python X.Y --recreate`. A new env saved in the
+  UI is offered a `stack create env NAME` build.
+- The UI needs the `textual` package in the `stack` tool's own environment.
+  `ModuleNotFoundError` there after updating uv-stack means the tool env
+  predates the dependency: `uv tool upgrade uv-stack`.
 
 ## Comparing environments
 

@@ -19,7 +19,7 @@ managed environment or a generated file directly.**
 ## First: probe and orient
 
 1. **Probe:** `command -v stack`. If absent, stop: use plain uv/micromamba
-   and offer `uv tool install uv-stack`. This skill describes uv-stack 0.8.0;
+   and offer `uv tool install uv-stack`. This skill describes uv-stack 0.9.0;
    on an older `stack --version`, trust `--help` over it.
 2. **Config root:** `--root` if given, else `$UV_STACK_ROOT`, else legacy
    `$UV_ENV_ROOT`, else `~/.config/python-envs`.
@@ -77,6 +77,8 @@ both steps:
 | A path differs per machine (editable checkout) | Declare `NAME` in `variables.txt`, write `${NAME}` in the profile, set each machine's value in `variables.local.txt` (a reference may stand only in a path or an option value, never as the package name); `stack doctor` names a machine missing one |
 | Put the config root in git | `stack config portable` writes the `.gitignore` block (it knows what is machine-local); then run the git commands it prints (it never runs git) |
 | User wants to edit a config file themselves | `stack edit profile\|bundle\|env\|project\|remotes [NAME]` — validates when the editor exits; GUI editors need their blocking flag: `--editor 'code -w'` |
+| User wants an interactive editor for profiles, bundles, or env sources | Tell them to run `stack ui` in their own terminal (see Hard rules); never say you opened it. A form save drops the file's comments (it asks first); `e` in the UI edits the file in their editor instead |
+| `stack` itself is out of date, or fails with `ModuleNotFoundError` after uv-stack was updated | `uv tool upgrade uv-stack` (an editable install too: it re-reads the checkout's dependencies). `stack upgrade` updates environments, never the `stack` tool. Never pip-install the missing module into an env. Check a module without launching anything: `"$(uv tool dir)/uv-stack/bin/python" -c 'import textual'` |
 | Which envs exist / stale? | The two-step staleness check above |
 | What does token X mean? | `stack resolve TOKENS...` (`--full` expands to packages) |
 
@@ -91,6 +93,9 @@ profile → bundle → literal package; force with `profile:`, `@`/`bundle:`,
 - **Never edit generated files** (`requirements.in`, `environment.yml`,
   `requirements.lock.txt`). Edit `stack.txt`, `requirements.local.in`,
   `profiles/*.yaml`, `bundles/*.yaml` instead.
+- **Never run `stack ui` from a tool call**, not even to reproduce an
+  error: it is a full-screen app for the user's keyboard, and without a
+  terminal it hangs until killed. Hand the user the command.
 - **Never install directly into a managed env** (`pip install`,
   `uv pip install`, `micromamba install`): the next upgrade syncs exactly
   to the lock and removes untracked additions.

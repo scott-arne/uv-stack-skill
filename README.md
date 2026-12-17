@@ -20,7 +20,7 @@ skills/
   using-uv-stack/
     SKILL.md            # workflows, hard rules, common mistakes
     reference/
-      commands.md       # full command/flag/file/env-var reference (v0.8.0)
+      commands.md       # full command/flag/file/env-var reference (v0.9.0)
 README.md               # this file
 LICENSE                 # MIT
 vrzn.toml               # where the version lives, for `vrzn bump`
@@ -39,7 +39,7 @@ From a local checkout, replace the repository slug with the checkout path.
 Verify with `/plugin` — the skill loads as `uv-stack:using-uv-stack`.
 
 Prerequisites on the target machine: `uv`, `micromamba` (after
-`micromamba shell init`), and uv-stack 0.8.0 or newer (`uv tool install
+`micromamba shell init`), and uv-stack 0.9.0 or newer (`uv tool install
 uv-stack`).
 
 ## Machine-local configuration
