@@ -19,7 +19,7 @@ managed environment or a generated file directly.**
 ## First: probe and orient
 
 1. **Probe:** `command -v stack`. If absent, stop: use plain uv/micromamba
-   and offer `uv tool install uv-stack`. This skill describes uv-stack 0.9.0;
+   and offer `uv tool install uv-stack`. This skill describes uv-stack 0.9.1;
    on an older `stack --version`, trust `--help` over it.
 2. **Config root:** `--root` if given, else `$UV_STACK_ROOT`, else legacy
    `$UV_ENV_ROOT`, else `~/.config/python-envs`.
@@ -94,8 +94,9 @@ profile → bundle → literal package; force with `profile:`, `@`/`bundle:`,
   `requirements.lock.txt`). Edit `stack.txt`, `requirements.local.in`,
   `profiles/*.yaml`, `bundles/*.yaml` instead.
 - **Never run `stack ui` from a tool call**, not even to reproduce an
-  error: it is a full-screen app for the user's keyboard, and without a
-  terminal it hangs until killed. Hand the user the command.
+  error: it is a full-screen app for the user's keyboard and cannot work
+  from a tool call (0.9.0 hangs there until killed). Hand the user the
+  command.
 - **Never install directly into a managed env** (`pip install`,
   `uv pip install`, `micromamba install`): the next upgrade syncs exactly
   to the lock and removes untracked additions.

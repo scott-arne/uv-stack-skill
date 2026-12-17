@@ -1,6 +1,6 @@
 # stack command reference
 
-Verified against uv-stack 0.9.0 (`stack --version` reports the installed
+Verified against uv-stack 0.9.1 (`stack --version` reports the installed
 version). `stack --help` and `<subcommand> --help` are authoritative when
 versions differ.
 
@@ -282,8 +282,9 @@ command that renders.
 - Symlinked config files work (the success line names the real target); a
   dangling link is refused.
 - `stack ui` is a Textual app for a person at a terminal. Run from a tool
-  call or any process without a terminal, it draws to the void and hangs
-  until killed, so hand the user the command instead. Tabs Profiles,
+  call or any process without a terminal, 0.9.1 refuses at once (exit 1,
+  "needs an interactive terminal"); 0.9.0 draws to the void and hangs until
+  killed. Either way, hand the user the command instead. Tabs Profiles,
   Bundles, Envs; `n` new, `d` delete (profiles and bundles; envs only via
   `stack delete env`), `ctrl+s` save, `e` open the file in the editor chosen
   as for `stack edit`, `r` reload, `escape` revert, `q` quit.

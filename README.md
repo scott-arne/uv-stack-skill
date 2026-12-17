@@ -20,7 +20,7 @@ skills/
   using-uv-stack/
     SKILL.md            # workflows, hard rules, common mistakes
     reference/
-      commands.md       # full command/flag/file/env-var reference (v0.9.0)
+      commands.md       # full command/flag/file/env-var reference (v0.9.1)
 README.md               # this file
 LICENSE                 # MIT
 vrzn.toml               # where the version lives, for `vrzn bump`
